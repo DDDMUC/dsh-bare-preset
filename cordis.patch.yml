@@ -1,3 +1,8 @@
 - insert:
     - id: bare-preset
       name: dsh-bare-preset
+      # 默认全清：agent 本层注册的工具一个不留。
+      # 想留白名单就取消下面的注释（不用改源码），例如：
+      # config:
+      #   keepTools:
+      #     - working_directory

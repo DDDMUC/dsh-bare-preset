@@ -5,7 +5,7 @@
 ## 安装
 
 ```
-npm:  dsh-bare-preset@0.2.0
+npm:  dsh-bare-preset@0.2.1
 repo: https://github.com/DDDMUC/dsh-bare-preset
 ```
 
@@ -13,7 +13,7 @@ repo: https://github.com/DDDMUC/dsh-bare-preset
 
 1. **插件管理器**里搜 `dsh-bare-preset`，装上启用（这会往 profile 的 `dependencies` + `dsh.profile.bundles` 里登记）。
 2. 手工改 `~/.dsh/profiles/<profile>/package.json`：`dependencies` 加
-   `"dsh-bare-preset": "0.2.0"`（或 `"github:DDDMUC/dsh-bare-preset"`），
+   `"dsh-bare-preset": "0.2.1"`（或 `"github:DDDMUC/dsh-bare-preset"`），
    `dsh.profile.bundles` 数组里加 `"dsh-bare-preset"`，然后重启。
 
 重启后预设选择器里会出现 **「裸模模式」**（id `bare`），跟它开一个新会话即可。
@@ -47,7 +47,18 @@ repo: https://github.com/DDDMUC/dsh-bare-preset
 ## 开关
 
 - `noTools`（组合里 persona 行的 config）—— 关掉就不做全局工具 restrict
-- 想保留 agent 本层的某些工具：改 `lib/index.js` 的 `denyOwnTools()`，加个白名单判断即可
+- **`keepTools`（插件 config，白名单）** —— 默认全清；想给 bare 留几个 agent 本层的工具，改 profile 里这一行的 `config` 即可，不用碰源码：
+
+```yaml
+- insert:
+    - id: bare-preset
+      name: dsh-bare-preset
+      config:
+        keepTools:
+          - working_directory
+```
+
+  配置在插件加载时读取，改完重启（或重载该行）生效；名字写错不会报错，只是不匹配而已。
 
 ## 预期效果
 
