@@ -5,7 +5,7 @@
 ## 安装
 
 ```
-npm:  dsh-bare-preset@0.2.1
+npm:  dsh-bare-preset@0.2.2
 repo: https://github.com/DDDMUC/dsh-bare-preset
 ```
 
@@ -13,7 +13,7 @@ repo: https://github.com/DDDMUC/dsh-bare-preset
 
 1. **插件管理器**里搜 `dsh-bare-preset`，装上启用（这会往 profile 的 `dependencies` + `dsh.profile.bundles` 里登记）。
 2. 手工改 `~/.dsh/profiles/<profile>/package.json`：`dependencies` 加
-   `"dsh-bare-preset": "0.2.1"`（或 `"github:DDDMUC/dsh-bare-preset"`），
+   `"dsh-bare-preset": "0.2.2"`（或 `"github:DDDMUC/dsh-bare-preset"`），
    `dsh.profile.bundles` 数组里加 `"dsh-bare-preset"`，然后重启。
 
 重启后预设选择器里会出现 **「裸模模式」**（id `bare`），跟它开一个新会话即可。
